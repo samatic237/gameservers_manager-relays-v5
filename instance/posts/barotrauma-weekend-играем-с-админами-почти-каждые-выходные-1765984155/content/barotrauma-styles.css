@@ -1,0 +1,242 @@
+/* Изолированные стили для поста о Barotrauma */
+.post-barotrauma-weekend {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    line-height: 1.6;
+    color: #1a1a2e;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Герой-секция */
+.post-barotrauma-weekend .hero-section {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.post-barotrauma-weekend .hero-section h1 {
+    color: #00b7ff;
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.post-barotrauma-weekend .hero-section .subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Карточки событий */
+.post-barotrauma-weekend .event-card {
+    background: #e6f7ff;
+    border-left: 5px solid #1890ff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.post-barotrauma-weekend .schedule-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.post-barotrauma-weekend .schedule-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #91d5ff;
+}
+
+.post-barotrauma-weekend .schedule-list li:last-child {
+    border-bottom: none;
+}
+
+.post-barotrauma-weekend .note {
+    font-style: italic;
+    color: #666;
+    margin-top: 10px;
+    font-size: 0.9em;
+}
+
+/* Сетка модов */
+.post-barotrauma-weekend .mods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.post-barotrauma-weekend .mod-card {
+    background: white;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.post-barotrauma-weekend .mod-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.post-barotrauma-weekend .mod-card h3 {
+    color: #0056b3;
+    margin-top: 0;
+    border-bottom: 2px solid #e6f7ff;
+    padding-bottom: 10px;
+}
+
+/* Секция загрузки */
+.post-barotrauma-weekend .download-card {
+    background: #f6ffed;
+    border: 2px solid #b7eb8f;
+    border-radius: 10px;
+    padding: 25px;
+    margin: 25px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.post-barotrauma-weekend .download-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.post-barotrauma-weekend .download-button {
+    background: #52c41a;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: background 0.3s;
+    white-space: nowrap;
+    margin-top: 15px;
+}
+
+.post-barotrauma-weekend .download-button:hover {
+    background: #389e0d;
+}
+
+.post-barotrauma-weekend .instructions {
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.post-barotrauma-weekend .instructions ol {
+    padding-left: 25px;
+}
+
+.post-barotrauma-weekend .instructions code {
+    background: #f0f0f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+}
+
+/* Шаги подключения */
+.post-barotrauma-weekend .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.post-barotrauma-weekend .step {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.post-barotrauma-weekend .step-number {
+    background: #1890ff;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+/* Список правил */
+.post-barotrauma-weekend .rules-list {
+    background: #fff7e6;
+    border: 1px solid #ffd591;
+    border-radius: 8px;
+    padding: 25px 25px 25px 45px;
+    list-style-type: none;
+}
+
+.post-barotrauma-weekend .rules-list li {
+    padding: 10px 0;
+    position: relative;
+}
+
+.post-barotrauma-weekend .rules-list li:before {
+    content: "✓";
+    color: #52c41a;
+    font-weight: bold;
+    position: absolute;
+    left: -25px;
+}
+
+/* Призыв к действию */
+.post-barotrauma-weekend .cta-section {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+    border-radius: 12px;
+    margin-top: 40px;
+}
+
+.post-barotrauma-weekend .highlight {
+    background: #fff7e6;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    margin: 20px 0;
+}
+
+.post-barotrauma-weekend .admin-note {
+    background: white;
+    border: 2px solid #1890ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .post-barotrauma-weekend .mods-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .post-barotrauma-weekend .steps {
+        flex-direction: column;
+    }
+    
+    .post-barotrauma-weekend .download-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .post-barotrauma-weekend .hero-section h1 {
+        font-size: 2em;
+    }
+}

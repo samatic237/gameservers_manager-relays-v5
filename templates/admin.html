@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2 class="my-4">Панель администратора</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="modal fade" id="editServerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Редактирование сервера</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editServerForm">
+                        <input type="hidden" id="edit-server-id">
+                        <div class="mb-3">
+                            <label for="edit-ip-address" class="form-label">IP адрес</label>
+                            <input type="text" class="form-control" id="edit-ip-address" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-purpose" class="form-label">Название/Назначение</label>
+                            <input type="text" class="form-control" id="edit-purpose" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="edit-is-available">
+                            <label class="form-check-label" for="edit-is-available">Доступен</label>
+                        </div>
+                        <div class="alert alert-danger d-none" id="edit-error-alert"></div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" onclick="saveServerChanges()">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Добавить новый сервер</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('add_server') }}">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="ip_address" class="form-label">IP адрес</label>
+                        <input type="text" class="form-control" id="ip_address" name="ip_address" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="purpose" class="form-label">Назначение</label>
+                        <input type="text" class="form-control" id="purpose" name="purpose" required>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-check mt-4 pt-2">
+                            <input class="form-check-input" type="checkbox" id="is_available" name="is_available" checked>
+                            <label class="form-check-label" for="is_available">Доступен</label>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary mt-4">Добавить</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Arduino управление</h5>
+        </div>
+        <div class="card-body">
+            <p>Управление реле и мониторинг датчиков через Arduino</p>
+            <a href="{{ url_for('arduino_control') }}" class="btn btn-info">
+                📟 Перейти к управлению Arduino
+            </a>
+            <small class="text-muted d-block mt-1">IP: {{ arduino_ip }}</small>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Управление блогом</h5>
+        </div>
+        <div class="card-body">
+            <p>Создание и управление постами блога</p>
+            <a href="{{ url_for('admin_blog') }}" class="btn btn-success">
+                📝 Перейти к управлению блогом
+            </a>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Список серверов</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>IP адрес</th>
+                            <th>Назначение</th>
+                            <th>Статус</th>
+                            <th>Метрики</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for server in servers %}
+                        <tr>
+                            <td>{{ server.id }}</td>
+                            <td>{{ server.ip_address }}</td>
+                            <td>{{ server.purpose }}</td>
+                            <td>
+                                {% if server.is_available %}
+                                    <span class="badge bg-success">Доступен</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Недоступен</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="server-metrics">
+                                    <small>CPU: {{ server.current_cpu }}%</small>
+                                    <div class="progress mb-1" style="height: 5px;">
+                                        <div class="progress-bar bg-primary" style="width: {{ server.current_cpu }}%"></div>
+                                    </div>
+                                    
+                                    <small>RAM: {{ server.current_ram }}%</small>
+                                    <div class="progress mb-1" style="height: 5px;">
+                                        <div class="progress-bar bg-success" style="width: {{ server.current_ram }}%"></div>
+                                    </div>
+                                    
+                                    <small>GPU: {{ server.current_gpu }}%</small>
+                                    <div class="progress mb-1" style="height: 5px;">
+                                        <div class="progress-bar bg-warning" style="width: {{ server.current_gpu }}%"></div>
+                                    </div>
+                                    
+                                    <small>Сеть: {{ server.current_network }}MB/s</small>
+                                    <div class="progress mb-1" style="height: 5px;">
+                                        <div class="progress-bar bg-info" style="width: {{ server.current_network }}%"></div>
+                                    </div>
+                                    
+                                    <small>Диск: {{ server.current_disk }}%</small>
+                                    <div class="progress" style="height: 5px;">
+                                        <div class="progress-bar bg-dark" style="width: {{ server.current_disk }}%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button type="button" class="btn btn-primary btn-sm action-btn" 
+                                            onclick="editServer({{ server.id }})"
+                                            title="Редактировать сервер"
+                                            data-bs-toggle="tooltip">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm action-btn {% if server.is_available %}btn-warning{% else %}btn-success{% endif %}" 
+                                            onclick="toggleServerStatus({{ server.id }})"
+                                            title="{% if server.is_available %}Отключить сервер{% else %}Включить сервер{% endif %}"
+                                            data-bs-toggle="tooltip">
+                                        <i class="bi bi-power"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-danger btn-sm action-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#deleteServerModal"
+                                            data-server-id="{{ server.id }}"
+                                            data-server-name="{{ server.purpose }} ({{ server.ip_address }})"
+                                            title="Удалить сервер"
+                                            data-bs-toggle="tooltip">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5>Заявки на регистрацию</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Никнейм</th>
+                            <th>IP клиента</th>
+                            <th>Сервер</th>
+                            <th>Дата</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reg in registrations %}
+                        <tr>
+                            <td>{{ reg.id }}</td>
+                            <td>{{ reg.nickname }}</td>
+                            <td>{{ reg.request_ip }}</td>
+                            <td>{{ reg.purpose }} ({{ reg.ip_address }})</td>
+                            <td>{{ reg.registration_date }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('delete_registration', reg_id=reg.id) }}"
+                                      onsubmit="return confirm('Вы уверены, что хотите удалить эту заявку?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash"></i> Удалить
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/admin.js"></script>
+<style>
+/* Стили для кнопок действий */
+.btn-group {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.btn-group .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* Стили для модального окна редактирования */
+#editServerModal .modal-dialog {
+    max-width: 500px;
+}
+
+#edit-error-alert {
+    margin-top: 1rem;
+}
+
+/* Анимация обновления строки */
+@keyframes highlightUpdate {
+    0% { background-color: rgba(52, 152, 219, 0.3); }
+    100% { background-color: transparent; }
+}
+
+.server-updated {
+    animation: highlightUpdate 2s ease-out;
+}
+
+/* Улучшенные стили для таблицы */
+.table tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+.table .btn-group .btn {
+    margin-right: 0.25rem;
+}
+
+.table .btn-group .btn:last-child {
+    margin-right: 0;
+}
+</style>
+{% endblock %}

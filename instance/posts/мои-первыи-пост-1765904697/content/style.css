@@ -1,0 +1,31 @@
+.test-box {
+    background-color: #f0f8ff;
+    border: 2px solid #3498db;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+    color: #2c3e50;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.test-box:hover {
+    background-color: #e1f5fe;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+blockquote {
+    border-left: 4px solid #3498db;
+    padding-left: 15px;
+    margin-left: 0;
+    font-style: italic;
+    color: #555;
+}

@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+{% block title %}О проекте{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+
+<div class="about-content">
+    <!-- Фиксированная боковая навигационная панель -->
+    <nav class="about-navigation">
+        <h3><i class="fas fa-bars"></i> Навигация</h3>
+        <ul class="about-nav-links">
+            <li><a href="#mission" class="nav-link"><i class="fas fa-bullseye"></i> Наша миссия</a></li>
+            <li><a href="#services" class="nav-link"><i class="fas fa-gamepad"></i> Игровые сервера</a></li>
+            <li><a href="#it-services" class="nav-link"><i class="fas fa-server"></i> IT-услуги</a></li>
+            <li><a href="#development" class="nav-link"><i class="fas fa-chart-line"></i> Развитие</a></li>
+            <li><a href="#principles" class="nav-link"><i class="fas fa-shield-alt"></i> Принципы</a></li>
+            <li><a href="#support" class="nav-link"><i class="fas fa-heart"></i> Поддержка</a></li>
+        </ul>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="about-main-content">
+        <h1><i class="fas fa-info-circle"></i> О проекте SAMATIC Servers</h1>
+        <br>
+        
+        <div id="mission" class="section about-section">
+            <h2><i class="fas fa-bullseye"></i> Наша миссия</h2>
+            <p>Мы создаем доступную и надежную IT-инфраструктуру для всех энтузиастов компьютерных игр и разработчиков. 
+               Наша цель - предоставить стабильные серверы с минимальной задержкой и максимальной производительностью, 
+               чтобы каждый пользователь мог наслаждаться игровым процессом или работать над своими проектами без технических проблем.</p>
+        </div>
+        
+        <div id="services" class="section about-section">
+            <h2><i class="fas fa-gamepad"></i> Игровые сервера</h2>
+            <p>Мы поддерживаем широкий спектр популярных игровых серверов, включая:</p>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-fighter-jet"></i></div>
+                    <h5>FPS игры</h5>
+                    <p>Counter-Strike, Call of Duty, Battlefield, Overwatch</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-globe-americas"></i></div>
+                    <h5>Стратегии и выживание</h5>
+                    <p>Minecraft, ARK, Rust, Conan Exiles, Valheim</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h5>ММО и RPG</h5>
+                    <p>World of Warcraft, Lineage, Terraria, GTA RP</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="it-services" class="section about-section">
+            <h2><i class="fas fa-server"></i> IT-услуги и инфраструктура</h2>
+            <p>Помимо игровых серверов, мы предоставляем полный спектр IT-услуг:</p>
+            
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-globe"></i></div>
+                    <h5>Веб-хостинг</h5>
+                    <p>Размещение сайтов с поддержкой PHP, Python, Node.js, базами данных</p>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-database"></i></div>
+                    <h5>Базы данных</h5>
+                    <p>MySQL, PostgreSQL, MongoDB, Redis для ваших приложений</p>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-user-shield"></i></div>
+                    <h5>VPN/Прокси</h5>
+                    <p>Безопасный доступ в интернет, приватные VPN сервера</p>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h5>Облачное хранилище</h5>
+                    <p>Резервное копирование данных, синхронизация файлов</p>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-box"></i></div>
+                    <h5>Докер/Виртуализация</h5>
+                    <p>Контейнеризация приложений, виртуальные машины</p>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-microchip"></i></div>
+                    <h5>IoT платформа</h5>
+                    <p>Сервера для умного дома, датчиков и автоматизации</p>
+                </div>
+            </div>
+            
+            <p class="mt-3">Все услуги управляются через единую панель управления с мониторингом в реальном времени.</p>
+        </div>
+        
+        <div class="server-image">
+            <img src="/static/images/servers_1.jpg" alt="Наше оборудование" style="max-width: 100%; height: auto;">
+        </div>
+        
+        <div id="development" class="section about-section">
+            <h2><i class="fas fa-chart-line"></i> Развитие проекта</h2>
+            <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="fas fa-calendar-check me-2"></i> Что уже реализовано
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <ol>
+                                <li><i class="fas fa-check-circle text-success me-2"></i>Разработка системы мониторинга серверов в реальном времени</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i>Автоматизация развертывания игровых серверов</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i>Создание веб-панели управления для администраторов</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i>Внедрение системы удаленного управления оборудованием</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i>Интеграция с Arduino для физического контроля серверов</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i>Разработка логотипа и фирменного стиля проекта
+                                    <div class="logo-image mt-3">
+                                        <img src="/static/images/logo_1024x.png" alt="Логотип SAMATIC Servers" style="max-width: 200px; height: auto;">
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <i class="fas fa-rocket me-2"></i> Планы на ближайший год
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <ol>
+                                <li><i class="fas fa-clock text-primary me-2"></i>Обновление серверного оборудования для повышения производительности</li>
+                                <li><i class="fas fa-clock text-primary me-2"></i>Улучшение сетевой инфраструктуры для снижения задержек</li>
+                                <li><i class="fas fa-clock text-primary me-2"></i>Расширение географии серверов для покрытия новых регионов</li>
+                                <li><i class="fas fa-clock text-primary me-2"></i>Разработка мобильного приложения для управления серверами</li>
+                                <li><i class="fas fa-clock text-primary me-2"></i>Внедрение системы рейтингов и статистики для игроков</li>
+                                <li><i class="fas fa-clock text-primary me-2"></i>Запуск API для интеграции с внешними сервисами</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <i class="fas fa-star me-2"></i> Долгосрочные планы
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <ol>
+                                <li><i class="fas fa-cloud text-info me-2"></i>Создание собственной облачной платформы для игровых серверов</li>
+                                <li><i class="fas fa-cloud text-info me-2"></i>Развитие образовательных проектов для начинающих администраторов</li>
+                                <li><i class="fas fa-cloud text-info me-2"></i>Расширение на международные рынки</li>
+                                <li><i class="fas fa-cloud text-info me-2"></i>Создание платформы для разработки и распространения модификаций</li>
+                                <li><i class="fas fa-cloud text-info me-2"></i>Поддержка сообщества стримеров и контент-мейкеров</li>
+                                <li><i class="fas fa-cloud text-info me-2"></i>Разработка собственной игровой экосистемы</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="principles" class="section about-section">
+            <h2><i class="fas fa-shield-alt"></i> Наши принципы</h2>
+            <div class="principles">
+                <div class="principle-item">
+                    <div class="principle-icon"><i class="fas fa-unlock-alt"></i></div>
+                    <h5>Доступность</h5>
+                    <p>Мы верим, что качественные сервера должны быть доступны всем. Проект работает на энтузиазме и поддержке сообщества.</p>
+                </div>
+                
+                <div class="principle-item">
+                    <div class="principle-icon"><i class="fas fa-code"></i></div>
+                    <h5>Открытость</h5>
+                    <p>Мы ценим вклад сообщества и готовы делиться своими наработками. Многие наши решения имеют открытый исходный код.</p>
+                </div>
+                
+                <div class="principle-item">
+                    <div class="principle-icon"><i class="fas fa-users"></i></div>
+                    <h5>Сообщество</h5>
+                    <p>Все важные решения принимаются с учетом мнения активных пользователей. Мы строим платформу для людей, а не для статистики.</p>
+                </div>
+                
+                <div class="principle-item">
+                    <div class="principle-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h5>Безопасность</h5>
+                    <p>Мы серьезно относимся к безопасности и приватности пользователей. Все данные защищены, пароли хранятся в зашифрованном виде.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="support" class="section about-section">
+            <h2><i class="fas fa-heart"></i> Поддержка проекта</h2>
+            <p>Проект существует и развивается благодаря поддержке сообщества. Если вы хотите помочь развитию:</p>
+            <ul class="support-list">
+                <li><i class="fas fa-users me-2"></i>Присоединяйтесь к нашему сообществу</li>
+                <li><i class="fas fa-lightbulb me-2"></i>Предлагайте идеи по улучшению</li>
+                <li><i class="fas fa-comment-dots me-2"></i>Делитесь обратной связью о работе серверов</li>
+                <li><i class="fas fa-bug me-2"></i>Участвуйте в тестировании новых функций</li>
+            </ul>
+            
+            <div class="mt-4 p-3 support-info">
+                <h5><i class="fas fa-donate me-2"></i> Финансовая поддержка</h5>
+                <p>Все пожертвования направляются исключительно на:</p>
+                <ul class="donation-list">
+                    <li><i class="fas fa-microchip me-2"></i>Закупку нового серверного оборудования</li>
+                    <li><i class="fas fa-wifi me-2"></i>Оплату высокоскоростных каналов связи</li>
+                    <li><i class="fas fa-code me-2"></i>Разработку новых функций и улучшений</li>
+                    <li><i class="fas fa-building me-2"></i>Поддержку инфраструктуры</li>
+                </ul>
+                
+            </div>
+            
+            <p class="mt-3"><i class="fas fa-thumbs-up me-2"></i>Спасибо, что вы с нами! Вместе мы создаем лучшее IT-сообщество.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Подсветка активного раздела при прокрутке
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('.about-section');
+    const navLinks = document.querySelectorAll('.about-nav-links .nav-link');
+    
+    // Функция для подсветки активного раздела
+    function highlightNavLink() {
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (window.scrollY >= (sectionTop - 150)) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    }
+    
+    // Слушаем скролл
+    window.addEventListener('scroll', highlightNavLink);
+    
+    // Подсветка при загрузке
+    highlightNavLink();
+    
+    // Плавный скролл для навигационных ссылок
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            if (targetSection) {
+                window.scrollTo({
+                    top: targetSection.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

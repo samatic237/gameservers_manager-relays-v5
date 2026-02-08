@@ -1,0 +1,159 @@
+<div class="samatic-post">
+    <style>
+        .samatic-post h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .samatic-post h2 { color: #2c3e50; margin-top: 30px; }
+        .samatic-post .info-box { background: #f8f9fa; border-left: 4px solid #3498db; padding: 15px; margin: 20px 0; border-radius: 0 5px 5px 0; }
+        .samatic-post code { background: #e8f4fc; padding: 2px 5px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        .samatic-post img { max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 5px; margin: 15px 0; display: block; }
+        .samatic-post .img-caption { text-align: center; font-style: italic; color: #666; font-size: 0.9em; margin-top: 5px; }
+        .samatic-post ul, .samatic-post ol { padding-left: 20px; }
+        .samatic-post li { margin-bottom: 8px; }
+        .samatic-post table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .samatic-post th, .samatic-post td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        .samatic-post th { background: #f5f5f5; }
+        .samatic-post .diagram { background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 25px 0; }
+    </style>
+
+    <h1>SAMATIC Servers: полный разбор проекта с аппаратной частью</h1>
+
+    <div class="info-box">
+        <strong>🔄 Технологический стек:</strong> Flask, SQLite, Bootstrap 5, Chart.js, Arduino (IoT + Mega), AES-256 шифрование.
+    </div>
+
+    <div class="diagram">
+        <h2>📊 Полная архитектура проекта</h2>
+        <p>Вот как все компоненты связаны между собой:</p>
+        <img src="{{ content_folder }}full-architecture.png" alt="Полная архитектура SAMATIC Servers">
+        <div class="img-caption">Рис. 1: Общая архитектура проекта — от веб-интерфейса до аппаратного модуля</div>
+        <p>Система состоит из трех основных слоев:</p>
+        <ol>
+            <li><strong>Веб-интерфейс</strong> (Bootstrap + Chart.js) — мониторинг и управление</li>
+            <li><strong>Бэкенд на Flask</strong> — бизнес-логика, API, работа с БД</li>
+            <li><strong>Аппаратный слой</strong> (Arduino) — управление реле и сбор данных с датчиков</li>
+        </ol>
+    </div>
+
+    <h2>🎯 1. Основная идея проекта</h2>
+    <p>SAMATIC Servers — это универсальная платформа для управления разнородной IT-инфраструктурой:</p>
+    <ul>
+        <li><strong>Мониторинг серверов</strong> в реальном времени (CPU, RAM, GPU, сеть, диск)</li>
+        <li><strong>Управление физическим оборудованием</strong> через веб-интерфейс</li>
+        <li><strong>Динамическая система блога</strong> с загрузкой готовых постов</li>
+        <li><strong>Единая админ-панель</strong> для управления всем</li>
+    </ul>
+
+    <h2>2. Как реализованы основные компоненты</h2>
+
+    <h3>🔐 Аутентификация и авторизация</h3>
+    <p>Используется система сессий Flask. Пароли хранятся как SHA-256 хэши. Декоратор <code>@login_required</code> защищает админские маршруты.</p>
+
+    <h3>📊 Система мониторинга</h3>
+    <ul>
+        <li><strong>БД:</strong> SQLite с таблицами <code>servers</code> и <code>server_load_history</code></li>
+        <li><strong>Графики:</strong> Chart.js с автообновлением каждые 5 секунд</li>
+        <li><strong>Логика:</strong> История чистится автоматически (оставляем 10k записей)</li>
+    </ul>
+
+    <h3>⚙️ Управление Arduino</h3>
+    <p>Самая интерактивная часть системы:</p>
+    <ul>
+        <li><strong>REST API Arduino:</strong> Модуль предоставляет <code>/api/status</code> и <code>/api/relayX?action=...</code></li>
+        <li><strong>WebSocket-like обновление:</strong> JavaScript каждые 5 секунд опрашивает сервер</li>
+        <li><strong>Визуализация:</strong> Цветовая индикация + подсветка несоответствий</li>
+    </ul>
+
+    <h2>📡 3. Аппаратный модуль</h2>
+    
+    <div class="diagram">
+        <img src="{{ content_folder }}hardware-module.jpg" alt="Аппаратный модуль Arduino">
+        <div class="img-caption">Рис. 2: Реальный аппаратный модуль — Arduino Mega с реле и датчиками</div>
+    </div>
+
+    <p>Физическая часть состоит из:</p>
+    <table>
+        <tr><th>Компонент</th><th>Назначение</th></tr>
+        <tr><td><strong>Ethernet Sheild</strong></td><td>Ethernet-модуль, HTTP-сервер для общения с веб-приложением</td></tr>
+        <tr><td><strong>Arduino Mega</strong></td><td>Управление 12 реле и 1 контактором</td></tr>
+        <tr><td><strong>DHT11</strong></td><td>Датчик температуры и влажности</td></tr>
+        <tr><td><strong>Релейные модули</strong></td><td>Коммутация нагрузки до 10А 250V AC</td></tr>
+    </table>
+
+    <p><strong>Ключевая особенность:</strong> Система отслеживает соответствие состояния реле и физических контакторов. Если есть несоответствие — ячейка подсвечивается с анимацией.</p>
+
+    <h2>📝 4. Система постов в блоге</h2>
+    
+    <div class="diagram">
+        <h3>📦 Формат архива поста</h3>
+        <pre>
+post.zip
+├── meta.json          # Заголовок, описание, теги
+├── post.html          # HTML контент с переменными
+└── content/           # Картинки, стили, файлы
+        </pre>
+    </div>
+
+    <h3>🔄 Процесс загрузки</h3>
+    <ol>
+        <li>Админ загружает ZIP через <code>/admin/blog</code></li>
+        <li>Сервер валидирует <code>meta.json</code></li>
+        <li>Создается уникальная папка (slug + timestamp)</li>
+        <li>HTML обрабатывается: пути заменяются на переменные</li>
+        <li>Данные сохраняются в таблицу <code>blog_posts</code></li>
+        <li>Пост становится доступен по адресу <code>/blog/&lt;slug&gt;</code></li>
+    </ol>
+
+    <h3>✨ Доступные переменные в post.html</h3>
+    <table>
+        <tr><th>Переменная</th><th>Значение</th></tr>
+        <tr><td><code>{{ content_folder }}</code></td><td><code>/posts/папка/content/</code></td></tr>
+        <tr><td><code>{{ post_title }}</code></td><td>Заголовок из meta.json</td></tr>
+        <tr><td><code>{{ site_name }}</code></td><td>"SAMATIC Servers"</td></tr>
+        <tr><td><code>{{ current_year }}</code></td><td>Текущий год</td></tr>
+        <tr><td><code>{{ post_views }}</code></td><td>Количество просмотров</td></tr>
+    </table>
+
+    <h2>🔌 5. API для мониторинга и управления</h2>
+
+    <div class="diagram">
+        <h3>📡 Схема работы API</h3>
+        <pre>
+Клиент → Flask API → Arduino
+       ↖          ↙
+        SQLite БД
+        </pre>
+    </div>
+
+    <table>
+        <tr><th>Endpoint</th><th>Метод</th><th>Назначение</th></tr>
+        <tr><td><code>/api/update_metrics</code></td><td>POST</td><td>Обновление метрик (AES-256 шифрование)</td></tr>
+        <tr><td><code>/get_metrics_data/&lt;id&gt;</code></td><td>GET</td><td>История для графиков</td></tr>
+        <tr><td><code>/admin/arduino?async=1</code></td><td>GET</td><td>Состояние Arduino (JSON)</td></tr>
+        <tr><td><code>/admin/arduino/control_ajax</code></td><td>POST</td><td>Управление реле</td></tr>
+        <tr><td><code>/admin/arduino/sensor_history</code></td><td>GET</td><td>История датчиков</td></tr>
+    </table>
+
+    <h3>🔐 Безопасность</h3>
+    <ul>
+        <li>Данные метрик шифруются AES-256</li>
+        <li>Админские endpoints защищены <code>@login_required</code></li>
+        <li>Лимиты регистрации по IP и времени</li>
+    </ul>
+
+    <h2>🎯 Итоги</h2>
+    <div class="info-box">
+        <strong>✅ Что получилось:</strong><br>
+        1. Единая панель для мониторинга и управления<br>
+        2. Реальное управление железом через веб<br>
+        3. Динамическая система блога<br>
+        4. Защищенное API с шифрованием<br><br>
+        
+        <strong>🚀 Планы развития:</strong><br>
+        1. Мобильное приложение<br>
+        2. Расширение аппаратных модулей<br>
+        3. Система уведомлений (Telegram API)<br>
+        4. Docker-контейнеризация
+    </div>
+
+    
+    <p><strong>GitHub:</strong> <a href="https://github.com/samatic237/gameservers_management" target="_blank">github.com/samatic237/gameservers_management</a></p>
+</div>

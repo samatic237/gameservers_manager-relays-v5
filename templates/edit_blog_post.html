@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2 class="my-4">Редактирование поста: {{ post.title }}</h2>
+    
+    <form method="POST" action="{{ url_for('update_blog_post', post_id=post.id) }}">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Заголовок</label>
+                    <input type="text" class="form-control" id="title" name="title" 
+                           value="{{ post.title }}" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="content" class="form-label">Содержимое (HTML)</label>
+                    <textarea class="form-control" id="content" name="content" 
+                              rows="20" required>{{ content }}</textarea>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="meta_description" class="form-label">Описание</label>
+                            <textarea class="form-control" id="meta_description" 
+                                      name="meta_description" rows="4">{{ post.meta_description or '' }}</textarea>
+                            <div class="form-text">Краткое описание которое будет видно под постом</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="tags" class="form-label">Теги</label>
+                            <input type="text" class="form-control" id="tags" name="tags" 
+                                   value="{{ post.tags or '' }}">
+                            <div class="form-text">Через запятую: python, flask, web</div>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="is_published" 
+                                   name="is_published" {% if post.is_published %}checked{% endif %}>
+                            <label class="form-check-label" for="is_published">Опубликован</label>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <h6>Информация о посте:</h6>
+                        <ul class="list-unstyled">
+                            <li><strong>URL:</strong> <code>/blog/{{ post.slug }}</code></li>
+                            <li><strong>Папка:</strong> {{ post.folder_name }}</li>
+                            <li><strong>Просмотры:</strong> {{ post.views }}</li>
+                            <li><strong>Создан:</strong> {{ post.created_at }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

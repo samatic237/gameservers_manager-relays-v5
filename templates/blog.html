@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="my-4">Блог</h1>
+    
+    <!-- Поиск -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="GET" action="{{ url_for('blog') }}" class="row g-3">
+                <div class="col-md-10">
+                    <input type="text" class="form-control" name="search" 
+                           placeholder="Поиск по названию..." value="{{ search_query }}">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Найти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Список постов -->
+    <div class="row">
+        {% for post in posts %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                {% if post.has_cover %}
+                <!-- Используем правильный путь -->
+                <img src="/posts/{{ post.folder_name }}/content/cover.jpg" 
+                     class="card-img-top" alt="{{ post.title }}" style="height: 200px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ post.title }}</h5>
+                    <p class="card-text text-muted">
+                        <small>Опубликовано: {{ post.published_date.strftime('%d.%m.%Y') }}</small>
+                        <span class="ms-3"><i class="bi bi-eye"></i> {{ post.views }}</span>
+                    </p>
+                    {% if post.meta_description %}
+                    <p class="card-text">{{ post.meta_description|truncate(150) }}</p>
+                    {% endif %}
+                    <a href="{{ url_for('view_blog_post', slug=post.slug) }}" class="btn btn-primary">Читать далее</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Пагинация -->
+    {% if total_pages > 1 %}
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if current_page > 1 %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('blog', page=current_page-1, search=search_query) }}">Назад</a>
+            </li>
+            {% endif %}
+            
+            {% for page_num in range(1, total_pages + 1) %}
+            <li class="page-item {% if page_num == current_page %}active{% endif %}">
+                <a class="page-link" href="{{ url_for('blog', page=page_num, search=search_query) }}">{{ page_num }}</a>
+            </li>
+            {% endfor %}
+            
+            {% if current_page < total_pages %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('blog', page=current_page+1, search=search_query) }}">Вперед</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+    
+    {% if not posts %}
+    <div class="alert alert-info">
+        Посты не найдены.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

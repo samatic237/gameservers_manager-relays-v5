@@ -1,0 +1,5 @@
+{
+    "title": "SAMATIC Servers: полный разбор проекта с аппаратной частью",
+    "description": "От мониторинга серверов до управления Arduino через веб-интерфейс. Детальный обзор архитектуры, системы постов и API.",
+    "tags": ["flask", "arduino", "monitoring", "iot", "sqlite", "python"]
+}

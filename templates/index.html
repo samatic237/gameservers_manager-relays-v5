@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2 class="my-4">Мониторинг серверов</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <label for="server-select" class="form-label">Выберите сервер:</label>
+                    <select id="server-select" class="form-select" onchange="updateMetricsChart()">
+                        {% for server in servers %}
+                        <option value="{{ server.id }}">{{ server.purpose }} ({{ server.ip_address }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="interval-select" class="form-label">Временной интервал:</label>
+                    <select id="interval-select" class="form-select" onchange="updateMetricsChart()">
+                        <option value="1min">Последняя минута</option>
+                        <option value="5min">Последние 5 минут</option>
+                        <option value="30min">Последние 30 минут</option>
+                        <option value="1hour" selected>Последний час</option>
+                        <option value="12hour">Последние 12 часов</option>
+                        <option value="1day">Последние 24 часа</option>
+                        <option value="1month">Последний месяц</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">&nbsp;</label>
+                    <div>
+                        <button type="button" class="btn btn-outline-primary" onclick="updateMetricsChart()">
+                            <i class="bi bi-arrow-clockwise"></i> Обновить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-container mb-4">
+        <canvas id="metrics-chart"></canvas>
+    </div>
+
+    <div class="server-status">
+        <h3>Текущая нагрузка серверов:</h3>
+        <div class="row">
+            {% for server in servers %}
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card {% if not server.is_available %}bg-light{% endif %}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ server.purpose }}</h5>
+                        <p class="card-text">
+                            <small class="text-muted">{{ server.ip_address }}</small><br>
+                            <span class="badge bg-{% if server.is_available %}success{% else %}danger{% endif %}">
+                                {% if server.is_available %}Доступен{% else %}Недоступен{% endif %}
+                            </span>
+                            <small class="text-muted d-block mt-1">
+                                Последнее обновление: {{ server.last_update }}
+                            </small>
+                        </p>
+                        
+                        <div class="metrics-container">
+                            <div class="metric-item">
+                                <label>CPU: {{ server.current_cpu }}%</label>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-primary" style="width: {{ server.current_cpu }}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-item">
+                                <label>RAM: {{ server.current_ram }}%</label>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-success" style="width: {{ server.current_ram }}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-item">
+                                <label>GPU: {{ server.current_gpu }}%</label>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-warning" style="width: {{ server.current_gpu }}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-item">
+                                <label>Сеть: {{ server.current_network }}%</label>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-info" style="width: {{ server.current_network }}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-item">
+                                <label>Диск: {{ server.current_disk }}%</label>
+                                <div class="progress">
+                                    <div class="progress-bar bg-dark" style="width: {{ server.current_disk }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/metrics_chart.js"></script>
+{% endblock %}
